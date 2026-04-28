@@ -25,18 +25,21 @@ This repository contains my submission for the Hiive QA Engineer technical asses
 - one additional development observation kept separate from spec failures
 
 ### Playwright Automation
-The Playwright suite contains 15 tests total:
+The Playwright suite contains 16 tests total:
 - 13 tests covering currently working behavior and core user flows
-- 2 tests marked with `test.fail()` for the known spec violations
+- 3 tests marked with `test.fail()` for known defects
 
 The known spec violations documented in both manual and automated testing are:
 1. The table sorts alphabetically instead of by current time
 2. The local `You` row can be deleted
 
+An additional confirmed functional defect is also covered in the suite:
+3. Deleting one row removes all rows that share the same label
+
 **Latest execution result**
 - Playwright suite executed successfully in Chromium on 2026-04-27
 - 13 tests passed
-- 2 tests marked with `test.fail()` failed as expected, documenting the known spec violations
+- 3 tests marked with `test.fail()` failed as expected, documenting the known defects
 
 ### Strategy Documentation
 `AUTOMATION_TEST_STRATEGY.md` explains the scope decisions, coverage model, and rationale for using `test.fail()` to document known defects without weakening the assertions.

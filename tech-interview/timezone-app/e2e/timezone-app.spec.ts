@@ -179,4 +179,20 @@ test.describe('Timezone App', () => {
     await expect(timezoneRows(page)).toHaveCount(initialRowCount);
     await expect(page.locator('table tbody tr:has-text("(You)")')).toBeVisible();
   });
+
+  test('should delete only the selected row when labels are duplicated', async ({ page }) => {
+    test.fail(true, 'Known issue: deleting one row removes all rows that share the same label.');
+
+    await addTimezone(page, createTimezoneData('Office', 'America/New_York'));
+    await addTimezone(page, createTimezoneData('Office', 'America/Los_Angeles'));
+
+    await expect(timezoneRows(page)).toHaveCount(3);
+
+    const newYorkRow = page.getByRole('row', { name: /Office America\/New_York/ });
+    await newYorkRow.getByRole('button', { name: /Delete/ }).click();
+
+    await expect(page.getByRole('row', { name: /Office America\/New_York/ })).toHaveCount(0);
+    await expect(page.getByRole('row', { name: /Office America\/Los_Angeles/ })).toBeVisible();
+    await expect(timezoneRows(page)).toHaveCount(2);
+  });
 });

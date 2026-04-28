@@ -31,6 +31,7 @@ These tests validate behavior expected to pass in the current build:
 These tests assert the correct product behavior and are marked with `test.fail()` because the app currently violates the spec:
 - table should sort timezone rows by current time, earliest to latest
 - local `You` row should remain protected from deletion
+- deleting one row should not remove other rows that share the same label
 
 This keeps the suite honest: the tests encode the real requirement, while Playwright explicitly records that the current build is expected to fail them.
 

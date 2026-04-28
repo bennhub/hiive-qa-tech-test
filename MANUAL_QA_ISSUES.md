@@ -77,7 +77,34 @@ This violates a core requirement and allows removal of the anchor record the app
 **Code Reference**  
 `app/page.tsx:286-292` renders the delete button for all rows without an `isLocal` guard.
 
-### Issue 3: Displayed times do not refresh automatically
+### Issue 3: Deleting one row removes all rows with the same label
+
+**Priority:** High  
+**Type:** Functional bug  
+**Status:** Open
+
+**Expected Behavior**  
+Deleting a row should remove only the selected timezone entry, even if another row uses the same label.
+
+**Actual Behavior**  
+If two rows share the same label, deleting one removes both.
+
+**Steps to Reproduce**
+1. Launch the app
+2. Add `Office` with `America/New_York`
+3. Add `Office` with `America/Los_Angeles`
+4. Click `Delete` on one of the `Office` rows
+
+**Result**  
+Both `Office` rows are removed.
+
+**Impact**  
+The app allows any label, so labels cannot be treated as unique identifiers. This causes unintended data loss and incorrect delete behavior.
+
+**Code Reference**  
+`app/page.tsx:183-194` deletes rows by `label` rather than by a unique identifier or zone-specific key.
+
+### Issue 4: Displayed times do not refresh automatically
 
 **Priority:** Low  
 **Type:** UX / behavior gap  
@@ -103,7 +130,7 @@ The app becomes stale while left open, which is a usability issue for a timezone
 **Code Reference**  
 `app/page.tsx:9-20` derives time only during render and no timer drives periodic updates.
 
-### Issue 4: Debug logging is left in the UI code
+### Issue 5: Debug logging is left in the UI code
 
 **Priority:** Low  
 **Type:** Code quality  
@@ -156,8 +183,8 @@ These were identified as useful next checks but are not claimed as completed cov
 
 ## Summary
 - Core requirements passed: 2 of 4
-- High-priority defects: 2
+- High-priority defects: 3
 - Additional low-priority issues: 2
 - Additional development observation: 1
 
-The main product risks are the incorrect sorting logic and the missing protection on the local `You` record. Those are the two issues I would expect to be fixed before considering the feature complete against the provided requirements.
+The main product risks are the incorrect sorting logic, the missing protection on the local `You` record, and the duplicate-label delete behavior that can remove multiple rows unintentionally. Those are the issues I would expect to be fixed before considering the feature complete against the provided requirements.

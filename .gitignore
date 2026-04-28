@@ -1,5 +1,3 @@
-.claude/
-
 # Common local / generated artifacts
 .DS_Store
 *.log

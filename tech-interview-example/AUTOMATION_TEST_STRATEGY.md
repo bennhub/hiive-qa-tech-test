@@ -42,7 +42,7 @@ This keeps the suite honest: the tests encode the real requirement, while Playwr
 - Use small helper functions for repeated flows such as opening the form and adding a timezone
 
 ## Why `test.fail()`
-For this assessment, I wanted defect tests to behave like executable bug reports rather than “green” assertions of broken behavior. Marking them as expected failures provides three benefits:
+For this assessment, I wanted defect tests to behave like executable bug reports rather than "green" assertions of broken behavior. Marking them as expected failures provides three benefits:
 
 1. The suite still documents the requirement accurately
 2. CI output shows the defect explicitly instead of silently approving it

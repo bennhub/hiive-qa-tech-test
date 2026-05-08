@@ -66,7 +66,7 @@ The goal is not to satisfy every hypothetical reviewer. The goal is to eliminate
 
 ### 6. Add The Scope Note
 
-Use [OUT_OF_SCOPE_BUT_NOT_IGNORED_TEMPLATE.md](/Users/ben/Git%20Projects/Hiive-tech-test/OUT_OF_SCOPE_BUT_NOT_IGNORED_TEMPLATE.md:1).
+Use [tech-interview-example/OUT_OF_SCOPE_BUT_NOT_IGNORED_TEMPLATE.md](/Users/ben/Git%20Projects/Hiive-tech-test/tech-interview-example/OUT_OF_SCOPE_BUT_NOT_IGNORED_TEMPLATE.md:1) as a starting point.
 
 This matters because a silent omission often reads as missed judgment, while an explicit tradeoff usually reads as deliberate scoping.
 
